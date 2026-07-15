@@ -208,7 +208,6 @@ const CalibrationMark = ({
 
 const Screenshot = ({scene}: {scene: SceneDefinition}) => {
   const frame = useCurrentFrame();
-  const direction = scene.reverse ? -1 : 1;
 
   return (
     <div
@@ -223,10 +222,6 @@ const Screenshot = ({scene}: {scene: SceneDefinition}) => {
           easing: Easing.bezier(0.22, 1, 0.36, 1),
         }),
         position: "relative",
-        translate: `${interpolate(frame, [0, 22], [direction * 24, 0], {
-          ...clamp,
-          easing: Easing.bezier(0.22, 1, 0.36, 1),
-        })}px 0px`,
       }}
     >
       <div
@@ -278,7 +273,6 @@ const Screenshot = ({scene}: {scene: SceneDefinition}) => {
 
 const Copy = ({scene, index}: {scene: SceneDefinition; index: number}) => {
   const frame = useCurrentFrame();
-  const direction = scene.reverse ? 1 : -1;
 
   return (
     <div
@@ -293,10 +287,6 @@ const Copy = ({scene, index}: {scene: SceneDefinition; index: number}) => {
           easing: Easing.bezier(0.22, 1, 0.36, 1),
         }),
         textAlign: scene.reverse ? "right" : "left",
-        translate: `${interpolate(frame, [0, 20], [direction * 18, 0], {
-          ...clamp,
-          easing: Easing.bezier(0.22, 1, 0.36, 1),
-        })}px 0px`,
       }}
     >
       <div
@@ -393,6 +383,7 @@ const Scene = ({scene, index}: {scene: SceneDefinition; index: number}) => {
           padding: "100px 80px",
           position: "relative",
           width: "100%",
+          zIndex: 1,
         }}
       >
         <Copy scene={scene} index={index} />
