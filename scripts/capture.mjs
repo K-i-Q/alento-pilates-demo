@@ -263,6 +263,11 @@ try {
   await desktop.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}))
   await savePage(desktop, 'desktop-home-full.png', {fullPage: true})
   for (const [key, selector] of Object.entries(manifest.proofSelectors)) {
+    if (key === 'hero') {
+      await desktop.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}))
+      await savePage(desktop, 'desktop-hero.png', {fullPage: false})
+      continue
+    }
     await saveLocator(desktop.locator(selector).first(), `desktop-${key}.png`)
   }
   await runAxe(desktop, 'desktop')
