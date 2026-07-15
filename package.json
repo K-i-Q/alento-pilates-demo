@@ -1,0 +1,36 @@
+{
+  "name": "alento-pilates-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "tsc -b --pretty false",
+    "preview": "vite preview",
+    "capture": "node scripts/capture.mjs",
+    "video:studio": "remotion studio src/remotion/index.tsx --public-dir=artifacts/remotion-assets",
+    "video:still": "remotion still src/remotion/index.tsx AlentoShowcase artifacts/video/preview-frame.png --frame=60 --public-dir=artifacts/remotion-assets",
+    "video:render": "remotion render src/remotion/index.tsx AlentoShowcase artifacts/video/alento-showcase.mp4 --codec=h264 --crf=20 --public-dir=artifacts/remotion-assets",
+    "video:audit": "node scripts/video-audit.mjs",
+    "qa:finalize": "node scripts/finalize-qa.mjs",
+    "delivery": "node scripts/delivery-manifest.mjs",
+    "crm:sync": "node scripts/sync-crm.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.489"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@remotion/cli": "4.0.489",
+    "@types/node": "24.13.2",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.3",
+    "playwright": "1.61.1",
+    "typescript": "5.9.3",
+    "vite": "8.1.4"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+artifacts/
+*.log
+.DS_Store
+public/remotion-assets/

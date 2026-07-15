@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "projectRef": "OTS-DEMO-0009",
+  "id": "alento-pilates-demo",
+  "slug": "alento-pilates",
+  "name": "Alento — Estúdio de Pilates",
+  "kind": "static-pilates-studio-site",
+  "concept": "Estúdio fictício de Pilates apresentado como uma partitura corporal vertical, em que técnica, escuta e respiração organizam uma experiência institucional calma e precisa.",
+  "layoutSignature": "hero-em-janela-de-respiracao|metodo-em-partitura-vertical|modalidades-em-dipticos-coreograficos|ambiente-em-cortes-arquitetonicos|instrutores-em-perfis-de-gesto-e-voz|beneficios-em-campos-de-sensacao|depoimentos-em-pausas-tipograficas|contato-em-carta-aberta",
+  "visualFingerprint": "branco-giz+cinza-pedra-frio+azul-piscina-suave+damasco-claro|sans-humanista-de-baixo-contraste|linha-elastica-continua+pontos-de-calibracao|fotografia-candida-de-luz-lateral-e-recortes-de-gestos|muito-respiro+ritmo-vertical",
+  "createdAt": "2026-07-15T17:44:42-03:00",
+  "latestScreenshot": "artifacts/screenshots/desktop-home-full.png",
+  "fictional": true,
+  "database": false,
+  "authentication": false,
+  "externalApi": false,
+  "primaryRoute": "/",
+  "source": {
+    "repository": "https://github.com/K-i-Q/alento-pilates-demo",
+    "defaultBranch": "main",
+    "generationPrompt": "generation-prompt.md",
+    "maintenance": "MAINTENANCE.md"
+  },
+  "deployment": {
+    "provider": "vercel",
+    "projectName": "alento-pilates-demo",
+    "productionUrl": "https://alento-pilates-demo.vercel.app"
+  },
+  "media": {
+    "remotionEntry": "src/remotion/index.tsx",
+    "compositionId": "AlentoShowcase",
+    "videoOutput": "artifacts/video/alento-showcase.mp4",
+    "screenshotsDir": "artifacts/screenshots",
+    "captureDir": "artifacts/capture",
+    "qaReport": "artifacts/qa/report.json"
+  },
+  "commands": {
+    "dev": "npm run dev",
+    "build": "npm run build",
+    "capture": "npm run capture",
+    "render": "npm run video:render",
+    "still": "npm run video:still"
+  },
+  "requiredSelectors": [
+    "[data-demo='site']",
+    "[data-demo='hero']",
+    "[data-demo='method']",
+    "[data-demo='modalities']",
+    "[data-demo='space']",
+    "[data-demo='instructors']",
+    "[data-demo='benefits']",
+    "[data-demo='testimonials']",
+    "[data-demo='contact']",
+    "[data-demo='footer']"
+  ],
+  "interactionSelectors": {
+    "modalityTabs": "[data-demo-modality]",
+    "contactLink": "[data-demo='contact-link']",
+    "mobileMenuToggle": "[data-demo='mobile-menu-toggle']",
+    "mobileMenu": "[data-demo='mobile-menu']"
+  },
+  "proofSelectors": {
+    "hero": "[data-proof='hero']",
+    "method": "[data-proof='method']",
+    "modalities": "[data-proof='modalities']",
+    "space": "[data-proof='space']",
+    "instructors": "[data-proof='instructors']",
+    "benefits": "[data-proof='benefits']",
+    "testimonials": "[data-proof='testimonials']",
+    "contact": "[data-proof='contact']"
+  },
+  "capture": {
+    "desktop": {"width": 1440, "height": 1000},
+    "desktopVideo": {"width": 1440, "height": 900},
+    "mobile": {"width": 390, "height": 844}
+  }
+}
